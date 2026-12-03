@@ -67,7 +67,7 @@ if(state.waterSound){
 }
 let group='fish',stage='mature';
 $('growth-note').textContent='Young fish grow to adult size over '+Reef.growthSeconds/3600+' hours while the reef runs.';
-const normalize=text=>text.toLowerCase().replace(/['’]/g,'').replace(/[-–]/g,' ');
+const normalize=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[-–]/g,' ').replace(/\s+/g,' ').trim();
 const searchable=Object.fromEntries(Object.entries(animals).map(([id,a])=>[id,normalize(a.name+' '+a.latin)]));
 const pageSize=32;
 let matches=[],page=0,lastFilter,lastView;
